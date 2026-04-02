@@ -41,5 +41,12 @@ namespace InventoryTracker.Infrastructure.Repositories
         {
             await _context.SaveChangesAsync();
         }
+
+
+        public async Task DeleteAsync(Inventory item)
+        {
+            _context.Inventories.Remove(item);
+            await Task.CompletedTask;
+        }
     }
 }

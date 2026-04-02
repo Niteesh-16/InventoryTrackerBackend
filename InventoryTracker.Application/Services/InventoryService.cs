@@ -105,5 +105,47 @@ namespace InventoryTracker.Application.Services
             await _inventoryRepo.SaveAsync();
         }
 
+
+        public async Task<InventoryDto> GetByIdAsync(int id)
+        {
+            var item = await _inventoryRepo.GetByIdAsync(id);
+
+            if(item == null)
+            {
+                throw new Exception("Item not found");
+
+            }
+            return new InventoryDto
+            {
+                Id = item.Id,
+                Name = item.Name,
+                Quantity = item.Quantity
+            };
+
+        }
+
+        public async Task UpdateAsync(UpdateInventoryDto dto)
+        {
+            var item = await _inventoryRepo.GetByIdAsync(dto.Id);
+
+            if (item == null)
+                throw new Exception("Item not found");
+
+            item.Name = dto.Name;
+
+            await _inventoryRepo.UpdateAsync(item);
+            await _inventoryRepo.SaveAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var item = await _inventoryRepo.GetByIdAsync(id);
+
+            if (item == null)
+                throw new Exception("Item not found");
+
+            await _inventoryRepo.DeleteAsync(item);
+            await _inventoryRepo.SaveAsync();
+        }
     }
 }

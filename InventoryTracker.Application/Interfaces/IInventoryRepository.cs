@@ -14,5 +14,7 @@ namespace InventoryTracker.Application.Interfaces
         Task UpdateAsync(Inventory inventory);
 
         Task SaveAsync();
+
+        Task DeleteAsync(Inventory item);
     }
 }
